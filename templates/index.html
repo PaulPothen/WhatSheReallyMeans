@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WhatSheReallyMeans</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 40px; color: #333; }
+        h1 { text-align: center; color: #cc3366; }
+        form { text-align: center; margin-top: 20px; }
+        input[type="text"] { width: 40%; padding: 10px; border-radius: 5px; border: 1px solid #ccc; }
+        button { padding: 10px 20px; border: none; background: #cc3366; color: white; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #bb2255; }
+        .result, .error { max-width: 600px; margin: 30px auto; background: white; padding: 20px; border-radius: 8px; border: 1px solid #ddd; }
+        .error { border-color: red; color: red; }
+    </style>
+</head>
+<body>
+
+<h1>💌 What She REALLY Means</h1>
+
+<form method="POST" action="/">
+    <input type="text" name="text" placeholder="Enter a message she said..." required />
+    <button type="submit">Analyze</button>
+</form>
+
+{% if meaning %}
+<div class="result">
+    <strong>Translation:</strong><br>
+    {{ meaning }}
+</div>
+{% endif %}
+
+{% if error %}
+<div class="error">
+    <strong>Error:</strong><br>
+    {{ error }}
+</div>
+{% endif %}
+
+</body>
+</html>
